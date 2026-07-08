@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Device Logs</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            padding:20px;
+            background:#f4f6f9;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th{
+            background:#34495e;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            text-align:center;
+            border:1px solid #ddd;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Device Activity Logs</h1>
+<div style="text-align:center; margin-bottom:20px;">
+    <a href="/download_logs">
+        <button style="
+            padding:12px 20px;
+            font-size:18px;
+            background-color:#27ae60;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;">
+            📥 Download Logs (CSV)
+        </button>
+    </a>
+</div>
+<table>
+
+<tr>
+    <th>Time</th>
+    <th>IP</th>
+    <th>MAC</th>
+    <th>Status</th>
+    <th>Behaviour</th>
+    <th>Risk Score</th>
+    <th>Risk Level</th>
+</tr>
+
+{% for log in logs %}
+<tr>
+    <td>{{ log[0] }}</td>
+    <td>{{ log[1] }}</td>
+    <td>{{ log[2] }}</td>
+    <td>{{ log[3] }}</td>
+    <td>{{ log[4] }}</td>
+    <td>{{ log[5] }}</td>
+    <td>{{ log[6] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
